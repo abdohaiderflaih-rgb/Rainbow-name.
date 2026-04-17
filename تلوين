@@ -1,0 +1,80 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Onion UI | Dev Abdullah",
+   LoadingTitle = "Loading Script...",
+   LoadingSubtitle = "by Abdullah",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "AbdullahScripts",
+      FileName = "OnionRayfield"
+   },
+   KeySystem = false
+})
+
+local MainTab = Window:CreateTab("Main 🏠", 4483362458)
+local Section = MainTab:CreateSection("Visual Effects")
+
+-- Variable to control speed
+_G.RainbowSpeed = 0.005
+_G.RainbowToggle = false
+
+-- Color Speed Slider
+MainTab:CreateSlider({
+   Name = "Rainbow Color Speed",
+   Range = {0.001, 0.05},
+   Increment = 0.001,
+   Suffix = "Speed",
+   CurrentValue = 0.005,
+   Flag = "SpeedSlider",
+   Callback = function(Value)
+      _G.RainbowSpeed = Value
+   end,
+})
+
+-- Toggle Rainbow
+MainTab:CreateToggle({
+   Name = "Rainbow Name & Bio",
+   CurrentValue = false,
+   Flag = "RainbowToggle",
+   Callback = function(Value)
+      _G.RainbowToggle = Value
+      
+      if Value then
+          Rayfield:Notify({
+             Title = "Activated",
+             Content = "Rainbow effect is now ON",
+             Duration = 2,
+             Image = 4483362458,
+          })
+          
+          spawn(function()
+              while _G.RainbowToggle do
+                  for i = 0, 1, _G.RainbowSpeed do
+                      if not _G.RainbowToggle then break end
+                      local color = Color3.fromHSV(i, 1, 1)
+                      pcall(function()
+                          local char = game.Players.LocalPlayer.Character
+                          if char and char:FindFirstChild("Head") then
+                              for _, v in pairs(char.Head:GetChildren()) do
+                                  if v:IsA("BillboardGui") then
+                                      for _, text in pairs(v:GetChildren()) do
+                                          if text:IsA("TextLabel") then
+                                              text.TextColor3 = color
+                                          end
+                                      end
+                                  end
+                              end
+                          end
+                      end)
+                      wait(0.01)
+                  end
+              end
+          end)
+      end
+   end,
+})
+
+local CreditsTab = Window:CreateTab("Credits 👤", 4483362458)
+CreditsTab:CreateSection("Developer")
+CreditsTab:CreateLabel("Scripted by: Dev Abdullah")
